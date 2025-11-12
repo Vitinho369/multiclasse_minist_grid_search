@@ -2,7 +2,7 @@ from joblib import load
 import streamlit as st
 from streamlit_mnist_canvas import st_mnist_canvas
 
-modelo_sgd= load('best_model.pkl')
+modelo_sgd= load('model_xgb.pkl')
 
 st.markdown('<div class="drawImage">', unsafe_allow_html=True)
 st.subheader("Desenhe um número por favor:")
@@ -16,10 +16,7 @@ if result.is_submitted:
     result = modelo_sgd.predict(img_reshaped)
 
 
-    if result[0]:
-        st.write("De acordo com a IA é um número 5")
-    else:
-        st.write("De acordo com a IA não é um número 5")
+    st.write(f"De acordo com a IA é um número {result[0]}")
     st.markdown('</div>', unsafe_allow_html=True)
 
 st.caption('IA pode cometer erros. Considere verificar informações importantes')

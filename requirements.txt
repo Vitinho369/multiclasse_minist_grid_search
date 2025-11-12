@@ -5,3 +5,5 @@ xgboost
 numpy
 jupyter
 streamlit
+streamlit_mnist_canvas
+streamlit
